@@ -28,8 +28,14 @@ linkTo = \case
   RepoBranch repo branch -> fieldLink _repos // RegistryPage._branch /: repo /: branch // BranchPage._view
   Job jobId -> fieldLink _jobs // JobPage._view /: jobId
   JobLog jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._rawLog
+  JobOutputLog jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._rawBuildLog
+  JobArtLog jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._rawArtLog
+  JobOutputLogRender jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._renderBuildLog
+  JobArtLogRender jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._renderArtLog
   JobLogStream jobId -> fieldLink _jobs // JobPage._log /: jobId // JobLog._streamLog
   Kill jobId -> fieldLink _jobs // JobPage._kill /: jobId
+  StartArt jobId -> fieldLink _jobs // JobPage._startArt /: jobId
+  StopArt jobId -> fieldLink _jobs // JobPage._stopArt /: jobId
   Environment -> fieldLink _environment // EnvironmentPage._view
   Cache -> fieldLink _cache // CachePage._view
   Events -> fieldLink _events // EventsPage._view

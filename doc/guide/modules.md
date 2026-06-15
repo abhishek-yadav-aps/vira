@@ -76,7 +76,7 @@ The Home Manager module supports the following configuration options:
 - `enable` - Enable the Vira service (default: `false`)
 - `package` - The Vira package to use
 - `hostname` - Hostname to bind Vira to (default: `"localhost"`)
-- `port` - Port to bind Vira to (default: `5005`)
+- `port` - Port to bind Vira to (default: `8008`)
 - `https` - Enable HTTPS (default: `true`)
 - `stateDir` - Directory to store Vira state data
 - `basePath` - Base URL path for the HTTP server (default: `"/"`)

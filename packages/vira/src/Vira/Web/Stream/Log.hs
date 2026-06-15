@@ -10,6 +10,7 @@ module Vira.Web.Stream.Log (
   viewStream,
   logViewerWidget,
   renderLogLines,
+  sseTarget,
 ) where
 
 import Colog (Severity (..))
@@ -205,7 +206,7 @@ viewStream job = do
         ]
         pass
 
-      logViewerWidget job $ do
+      logViewerWidget job [] $ do
         "Loading log ..."
         br_ mempty
 
@@ -220,8 +221,8 @@ viewStream job = do
             span_ [class_ "font-medium"] "Streaming build logs..."
 
 -- | Log viewer widget supporting both static and streaming context.
-logViewerWidget :: Job -> (forall m. (Monad m) => HtmlT m ()) -> AppHtml ()
-logViewerWidget job w = do
+logViewerWidget :: Job -> [Attributes] -> (forall m. (Monad m) => HtmlT m ()) -> AppHtml ()
+logViewerWidget job preAttrs w = do
   jobLogUrl <- lift $ getLinkUrl $ LinkTo.JobLog job.jobId
   div_ [class_ "space-y-4"] $ do
     -- Header with actions
@@ -243,9 +244,11 @@ logViewerWidget job w = do
       ]
       $ do
         pre_
-          [ id_ sseTarget
-          , class_ "text-gray-100 p-4 text-sm h-full whitespace-pre-wrap break-all m-0 font-mono leading-normal"
-          ]
+          ( [ id_ sseTarget
+            , class_ "text-gray-100 p-4 text-sm h-full whitespace-pre-wrap break-all m-0 font-mono leading-normal"
+            ]
+              <> preAttrs
+          )
           $ do
             code_ w
 

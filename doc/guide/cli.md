@@ -167,7 +167,7 @@ All commands support these global options:
 When running `vira web`, these additional options are available:
 
 - `--host HOST` - Host to bind the HTTP server to (default: `0.0.0.0`)
-- `--port PORT` - Port to bind the HTTP server to (default: `5005`)
+- `--port PORT` - Port to bind the HTTP server to (default: `8008`)
 - `--base-path PATH` - Base URL path for the HTTP server (default: `/`)
 - `--no-https` - Disable HTTPS (use HTTP only)
 - `--import FILE` - Import JSON file on startup

@@ -27,7 +27,7 @@ in
 
     port = mkOption {
       type = types.port;
-      default = 5005;
+      default = 8008;
       description = "Port to bind Vira to";
     };
 

@@ -150,7 +150,7 @@ webSettingsParser = do
       ( long "port"
           <> metavar "PORT"
           <> help "Port to bind the HTTP server to"
-          <> value 5005
+          <> value 8008
       )
   host <-
     strOption

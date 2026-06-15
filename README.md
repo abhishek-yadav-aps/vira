@@ -12,7 +12,7 @@ No-frills CI for teams using Nix.
 > The project is currently in beta stage. Contact [@srid](https://github.com/srid) for details. See <https://vira.nixos.asia/> for full documentation.
 
 ```sh
-nix --accept-flake-config run github:juspay/vira -- web --port 5005
+nix --accept-flake-config run github:juspay/vira -- web --port 8008
 ```
 
 You can now add your repositories in the web app.

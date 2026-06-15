@@ -18,7 +18,7 @@ No-frills CI for teams using Nix.
 ## Getting Started
 
 ```sh
-nix --accept-flake-config run github:juspay/vira -- web --port 5005
+nix --accept-flake-config run github:juspay/vira -- web --port 8008
 ```
 
 You can now add your repositories in the web app.

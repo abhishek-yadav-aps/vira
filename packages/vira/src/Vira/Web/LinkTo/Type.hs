@@ -23,8 +23,14 @@ data LinkTo
   | RepoBranch RepoName BranchName
   | Job JobId
   | JobLog JobId
+  | JobOutputLog JobId
+  | JobArtLog JobId
+  | JobOutputLogRender JobId
+  | JobArtLogRender JobId
   | JobLogStream JobId
   | Kill JobId
+  | StartArt JobId
+  | StopArt JobId
   | Environment
   | Cache
   | Events
@@ -43,8 +49,14 @@ linkShortTitle = \case
   RepoBranch _ branchName -> toStringText branchName
   Job jobId -> "Job " <> show jobId
   JobLog jobId -> "Job Log " <> show jobId
+  JobOutputLog jobId -> "Job Output Log " <> show jobId
+  JobArtLog jobId -> "Job ART Log " <> show jobId
+  JobOutputLogRender jobId -> "Job Output Log Render " <> show jobId
+  JobArtLogRender jobId -> "Job ART Log Render " <> show jobId
   JobLogStream jobId -> "Job Log Stream " <> show jobId
   Kill _ -> "Kill" -- unused
+  StartArt _ -> "Start ART" -- unused
+  StopArt _ -> "Stop ART" -- unused
   Environment -> "Environment"
   Cache -> "Binary Cache"
   Events -> "Events"

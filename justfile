@@ -45,8 +45,9 @@ run-vira ARGS='web --host 0.0.0.0 --base-path ${BASE_PATH:-/} --import ./sample.
     # Workaround cabal/ghcid bug with $PATH mangling.
     export PATH=$(echo "$PATH" | tr ':' '\n' | grep '^/nix/store' | tr '\n' ':' | sed 's/:$//')
     # Vira now auto-generates TLS certificates as needed
+    state_dir="${VIRA_STATE_DIR:-./state}"
     ghcid -T Main.main -c './cabal-repl vira:exe:vira' \
-        --setup ":set args --state-dir ./state --auto-reset-state {{ ARGS }}"
+        --setup ":set args --state-dir ${state_dir} --auto-reset-state {{ ARGS }}"
 
 # Run `vira ci` on itself (build-only, no side effects) for fast local iteration.
 ci-local:

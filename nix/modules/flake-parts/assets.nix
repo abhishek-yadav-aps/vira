@@ -25,8 +25,9 @@
       packages.jsAssets = jsAssets;
       devShells.jsAssets = pkgs.mkShell {
         shellHook = ''
+          export VIRA_REPO_ROOT="''${VIRA_REPO_ROOT:-/home/abhishek/Desktop/repos/vira}"
           # Set up JavaScript assets from Nix store using the same derivation as build
-          export VIRA_STATIC_DIR=./packages/vira/static
+          export VIRA_STATIC_DIR="$VIRA_REPO_ROOT/packages/vira/static"
           rm -f $VIRA_STATIC_DIR/js
           ln -sf ${jsAssets}/js $VIRA_STATIC_DIR/js
         '';
